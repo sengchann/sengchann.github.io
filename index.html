@@ -986,7 +986,7 @@ function svgCross(est){
   if(med>0){push('cw',mainW/2);push('med',med);push('cw',mainW/2)}else push('cw',mainW);
   if(hasSh)push('sh',shW);
   // top surface
-  const topFill=k=>k==='med'?'url(#sec-so)':k==='sh'?(S.shType==='gravel'?'url(#sec-ba)':S.shType==='interlock'?'url(#sec-pc)':'#3a4158'):(S.type==='rigid'||S.type==='interlock'?'#e9ecf3':S.type==='gravel'?'url(#sec-ba)':'#1d2338');
+  const topFill=k=>k==='med'?'url(#qsc-so)':k==='sh'?(S.shType==='gravel'?'url(#qsc-ba)':S.shType==='interlock'?'url(#qsc-pc)':'#3a4158'):(S.type==='rigid'||S.type==='interlock'?'#e9ecf3':S.type==='gravel'?'url(#qsc-ba)':'#1d2338');
   bands.forEach(b=>{h+=`<path d="M${b.x} ${top}l${dx} ${-dy}h${b.w}l${-dx} ${dy}z" fill="${topFill(b.k)}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`});
   // lane lines along the depth
   const light=S.type==='rigid'||S.type==='interlock';
@@ -994,18 +994,18 @@ function svgCross(est){
     for(let i=1;i<n;i++){const lx=b.x+b.w*i/n;h+=`<path d="M${lx+6} ${top-4}l${dx-12} ${-dy+8}" stroke="${light?B:Y}" stroke-width="5" stroke-dasharray="14 9" stroke-linecap="round"/>`}
     h+=`<path d="M${b.x+5} ${top-3}l${dx-10} ${-dy+6}M${b.x+b.w-5} ${top-3}l${dx-10} ${-dy+6}" stroke="#fff" stroke-width="4"/>`});
   // front faces
-  const stack=(rs,b)=>{let y=top;rs.forEach(r=>{const q=hOf(r);h+=`<path d="M${b.x} ${y}h${b.w}v${q}h${-b.w}z" fill="url(#sec-${pat(r.name)})" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`;y+=q});return y};
+  const stack=(rs,b)=>{let y=top;rs.forEach(r=>{const q=hOf(r);h+=`<path d="M${b.x} ${y}h${b.w}v${q}h${-b.w}z" fill="url(#qsc-${pat(r.name)})" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`;y+=q});return y};
   let bottom=top;const mainBands=bands.filter(b=>b.k==='cw');
   mainBands.forEach(b=>{bottom=Math.max(bottom,stack(all,b))});
   bands.filter(b=>b.k==='sh').forEach(b=>{const yb=stack(srows,b);bottom=Math.max(bottom,yb)});
   // median and shoulder fill below their own layers down to main bottom, as soil
   const mainBottom=top+all.reduce((s,r)=>s+hOf(r),0);
-  bands.forEach(b=>{if(b.k==='med'){h+=`<path d="M${b.x} ${top}h${b.w}v${mainBottom-top}h${-b.w}z" fill="url(#sec-so)" stroke="${K}" stroke-width="4"/>`}
-    if(b.k==='sh'){const yb=top+srows.reduce((s,r)=>s+hOf(r),0);if(yb<mainBottom)h+=`<path d="M${b.x} ${yb}h${b.w}v${mainBottom-yb}h${-b.w}z" fill="url(#sec-so)" stroke="${K}" stroke-width="4"/>`}});
+  bands.forEach(b=>{if(b.k==='med'){h+=`<path d="M${b.x} ${top}h${b.w}v${mainBottom-top}h${-b.w}z" fill="url(#qsc-so)" stroke="${K}" stroke-width="4"/>`}
+    if(b.k==='sh'){const yb=top+srows.reduce((s,r)=>s+hOf(r),0);if(yb<mainBottom)h+=`<path d="M${b.x} ${yb}h${b.w}v${mainBottom-yb}h${-b.w}z" fill="url(#qsc-so)" stroke="${K}" stroke-width="4"/>`}});
   bottom=Math.max(bottom,mainBottom);
   // right side face (3D) using main layers
   const mb0=mainBands[0]||{w:X1-X0},wide=mb0.w>=250;let idx=0;
-  let y=top;all.forEach(r=>{const q=hOf(r);h+=`<path d="M${X1} ${y}l${dx} ${-dy}v${q}l${-dx} ${dy}z" fill="url(#sec-${pat(r.name)})"/><path d="M${X1} ${y}l${dx} ${-dy}v${q}l${-dx} ${dy}z" fill="${K}" opacity=".22"/><path d="M${X1} ${y}l${dx} ${-dy}v${q}l${-dx} ${dy}" fill="none" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`;
+  let y=top;all.forEach(r=>{const q=hOf(r);h+=`<path d="M${X1} ${y}l${dx} ${-dy}v${q}l${-dx} ${dy}z" fill="url(#qsc-${pat(r.name)})"/><path d="M${X1} ${y}l${dx} ${-dy}v${q}l${-dx} ${dy}z" fill="${K}" opacity=".22"/><path d="M${X1} ${y}l${dx} ${-dy}v${q}l${-dx} ${dy}" fill="none" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`;
     // thickness bracket and value
     const bx=X1+dx+16,u=y-dy;lb+=`<path d="M${bx} ${u+5}V${u+q-5}M${bx-8} ${u+5}h16M${bx-8} ${u+q-5}h16" stroke="${B}" stroke-width="4" stroke-linecap="round"/>`+
       t(bx+14,u+q/2+(r.thk>0?9:6),r.thk>0?r.thk+' mm':((r.name.split(':').pop().trim().split(' ').pop()||'')+' '+r.rate+(r.unit==='L'?' L/m²':' kg/m²')),r.thk>0?26:17);
@@ -1015,7 +1015,7 @@ function svgCross(est){
     else{const cx=mb.x+mb.w/2,cy=y+q/2,rr=Math.min(15,q/2-2);if(rr>6)lb+=`<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${Y}" stroke="${K}" stroke-width="3"/>`+t(cx,cy+rr*.45,String(idx+1),rr*1.2,K,'middle')}
     idx++;y+=q});
   // subgrade
-  h+=`<path d="M${X0} ${bottom}H${X1}v80H${X0}z" fill="url(#sec-so)"/><path d="M${X1} ${bottom}l${dx} ${-dy}v80l${-dx} ${dy}z" fill="url(#sec-so)"/><path d="M${X1} ${bottom}l${dx} ${-dy}v80l${-dx} ${dy}z" fill="${K}" opacity=".22"/><path d="M${X0} ${bottom}H${X1}v80H${X0}zM${X1} ${bottom}l${dx} ${-dy}v80l${-dx} ${dy}" fill="none" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`;
+  h+=`<path d="M${X0} ${bottom}H${X1}v80H${X0}z" fill="url(#qsc-so)"/><path d="M${X1} ${bottom}l${dx} ${-dy}v80l${-dx} ${dy}z" fill="url(#qsc-so)"/><path d="M${X1} ${bottom}l${dx} ${-dy}v80l${-dx} ${dy}z" fill="${K}" opacity=".22"/><path d="M${X0} ${bottom}H${X1}v80H${X0}zM${X1} ${bottom}l${dx} ${-dy}v80l${-dx} ${dy}" fill="none" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`;
   lb+=tag(X0+14,bottom+40,['Subgrade (not priced)'],21);
   // width dimension above, with each band
   const dyl=top-dy-58;
@@ -1025,11 +1025,11 @@ function svgCross(est){
     if(i==bands.length-1)lb+=`<path d="M${a+b.w} ${dyl-9}v18" stroke="${B}" stroke-width="4"/>`});
   lb+=t(X0,34,'Paved '+f(est.geom.paved,2)+' m'+(med>0?' + median '+f(med,2)+' m':''),22);
   // key for bands
-  const key=[['Carriageway',topFill('cw')],...(hasSh?[['Shoulder',topFill('sh')]]:[]),...(med>0?[['Median','url(#sec-so)']]:[])];
+  const key=[['Carriageway',topFill('cw')],...(hasSh?[['Shoulder',topFill('sh')]]:[]),...(med>0?[['Median','url(#qsc-so)']]:[])];
   let kx=X0;const ky=bottom+110;key.forEach(k=>{lb+=`<rect x="${kx}" y="${ky}" width="26" height="20" rx="4" fill="${k[1]}" stroke="${K}" stroke-width="3"/>`+t(kx+34,ky+17,k[0],19);kx+=k[0].length*11+64});
   let VH=Math.ceil(ky+34);
   if(!wide){let yy=ky+58;all.forEach((r,i)=>{lb+=`<circle cx="${X0+14}" cy="${yy-7}" r="13" fill="${Y}" stroke="${K}" stroke-width="3"/>`+t(X0+14,yy-1,String(i+1),16,K,'middle')+t(X0+38,yy,r.name+(r.thk>0?', '+r.thk+' mm':''),20);yy+=34});VH=Math.ceil(yy)}
-  return {svg:`<svg viewBox="0 0 560 ${VH}" role="img" aria-label="Pavement cross-section" xmlns="http://www.w3.org/2000/svg"><defs>${DEFS}</defs><rect width="560" height="${VH}" fill="#fff"/>${h}${lb}</svg>`,leg:[]};
+  return {svg:`<svg viewBox="0 0 560 ${VH}" role="img" aria-label="Pavement cross-section" xmlns="http://www.w3.org/2000/svg"><defs>${DEFS.replaceAll('sec-','qsc-')}</defs><rect width="560" height="${VH}" fill="#fff"/>${h}${lb}</svg>`,leg:[]};
 }
 function resultsHTML(est){
   const rows=est.rows;
